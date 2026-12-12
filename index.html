@@ -108,6 +108,10 @@ body.tour-full{overflow:hidden}body.tour-full .mbar,body.tour-full .fab,body.tou
 .mbar a.bk{background:#C2386F;border-color:#C2386F}
 @media(max-width:700px){.mbar{display:grid}.fab{display:none}body{padding-bottom:76px}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.cam,.tilt{transition:none!important}}
+.chatbtn,.fab{width:58px;height:58px;padding:0!important;justify-content:center;gap:0}
+.chatbtn{background:#C2386F;box-shadow:0 12px 28px rgba(194,56,111,.4)}
+.mbar{grid-template-columns:48px 48px 48px 1fr!important;align-items:center}
+.mbar a.ic{width:48px;height:48px;min-height:48px;padding:0;border-radius:50%}
 </style>
 </head>
 <body>
@@ -325,7 +329,7 @@ body.tour-full{overflow:hidden}body.tour-full .mbar,body.tour-full .fab,body.tou
 <div>
 <details class="faq"><summary>Is the studio for women only?</summary><p>Yes. The Beauty Studio is a women-only studio, so you can relax in a private, comfortable space. All our treatments and bookings are for women only.</p></details>
 <details class="faq"><summary>How do I book?</summary><p>Book online any time on <a href="https://www.fresha.com/a/the-beauty-studio-durban-148-locksley-drive-qbxiycyz" target="_blank" rel="noopener">Fresha</a>, where you can see live availability. You can also call us on <a href="tel:+27828457863">082 845 7863</a> or <a href="tel:+27312078090">031 207 8090</a>, or <a href="https://wa.me/27828457863" target="_blank" rel="noopener">WhatsApp us</a>.</p></details>
-<details class="faq"><summary>Can I message someone at the studio?</summary><p>Yes. Tap <strong>Ask us anything</strong> (or <strong>Chat</strong> on your phone). Our virtual assistant answers quick questions, and anything else, including feedback, goes straight to Zahra at reception.</p></details>
+<details class="faq"><summary>Can I message someone at the studio?</summary><p>Yes. Tap the <strong>chat bubble</strong> icon at the bottom of the screen. Our virtual assistant answers quick questions, and anything else, including feedback, goes straight to Zahra at reception.</p></details>
 <details class="faq"><summary>What is your cancellation policy?</summary><p>Please give us at least 24 hours' notice if you need to cancel. Cancellations with less notice are charged a 100% fee.</p></details>
 <details class="faq"><summary>Are you open on weekends?</summary><p>Yes. We're open every day, Monday to Sunday, from 8:30 am to 6 pm.</p></details>
 <details class="faq"><summary>Can you come to my home or venue?</summary><p>Yes, we offer mobile spa treatments. Send us your details with the <a href="#mobile">mobile spa enquiry form</a> and we'll get back to you.</p></details>
@@ -422,7 +426,7 @@ body.tour-full{overflow:hidden}body.tour-full .mbar,body.tour-full .fab,body.tou
 <button type="button" class="ab-btn" id="ab-install">Install</button>
 <button type="button" class="ab-x" id="ab-close" aria-label="Not now">×</button>
 </div>
-<button type="button" class="chatbtn" data-chat aria-expanded="false" aria-controls="chatpanel"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1.1-4.6A8 8 0 1 1 21 12z"/><path d="M8.5 11h.01M12 11h.01M15.5 11h.01"/></svg><span>Ask us anything</span></button>
+<button type="button" class="chatbtn" data-chat aria-label="Chat with us" title="Chat with us" aria-expanded="false" aria-controls="chatpanel"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1.1-4.6A8 8 0 1 1 21 12z"/><path d="M8.5 11h.01M12 11h.01M15.5 11h.01"/></svg></button>
 <section id="chatpanel" class="chatpanel" role="dialog" aria-modal="false" aria-labelledby="chattitle" hidden>
 <div class="chathead"><img src="icons/icon-192.png" alt=""><div style="flex:1;min-width:0;line-height:1.3"><strong id="chattitle" style="display:block">The Beauty Studio</strong><span id="chatmode" style="font-size:12px;color:#DCCBD2">Virtual assistant</span></div><button type="button" id="chatclose" aria-label="Close chat" style="width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.3);background:transparent;color:#fff;cursor:pointer;font-size:20px">×</button></div>
 <div id="chatlog" role="log" aria-live="polite"></div>
@@ -432,11 +436,11 @@ body.tour-full{overflow:hidden}body.tour-full .mbar,body.tour-full .fab,body.tou
 <form name="reception" data-netlify="true" netlify-honeypot="bot-field" hidden>
 <input type="hidden" name="form-name" value="reception"><input name="bot-field"><input name="subject"><input name="type"><input name="name"><input name="phone"><input name="email"><textarea name="message"></textarea><textarea name="conversation"></textarea><input name="page">
 </form>
-<a class="fab" href="https://wa.me/27828457863" target="_blank" rel="noopener" aria-label="Chat to us on WhatsApp"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11.5a8.5 8.5 0 0 1-12.6 7.4L3.5 20l1.2-3.7A8.5 8.5 0 1 1 20 11.5z"/><path d="M9 9.5c.3 1.8 2.2 4 4.6 4.6l1.1-1.1 1.8.9"/></svg><span>WhatsApp us</span></a>
+<a class="fab" href="https://wa.me/27828457863" target="_blank" rel="noopener" aria-label="Chat to us on WhatsApp" title="WhatsApp us"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11.5a8.5 8.5 0 0 1-12.6 7.4L3.5 20l1.2-3.7A8.5 8.5 0 1 1 20 11.5z"/><path d="M9 9.5c.3 1.8 2.2 4 4.6 4.6l1.1-1.1 1.8.9"/></svg></a>
 <nav class="mbar" aria-label="Quick contact">
-<a href="tel:+27828457863"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>Call</a>
-<a href="https://wa.me/27828457863" target="_blank" rel="noopener"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11.5a8.5 8.5 0 0 1-12.6 7.4L3.5 20l1.2-3.7A8.5 8.5 0 1 1 20 11.5z"/><path d="M9 9.5c.3 1.8 2.2 4 4.6 4.6l1.1-1.1 1.8.9"/></svg>WhatsApp</a>
-<a href="#chat" data-chat aria-expanded="false" aria-controls="chatpanel"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1.1-4.6A8 8 0 1 1 21 12z"/><path d="M8.5 11h.01M12 11h.01M15.5 11h.01"/></svg>Chat</a>
+<a href="tel:+27828457863" class="ic" aria-label="Call us" title="Call us"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></a>
+<a href="https://wa.me/27828457863" target="_blank" rel="noopener" class="ic" aria-label="WhatsApp us" title="WhatsApp us"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11.5a8.5 8.5 0 0 1-12.6 7.4L3.5 20l1.2-3.7A8.5 8.5 0 1 1 20 11.5z"/><path d="M9 9.5c.3 1.8 2.2 4 4.6 4.6l1.1-1.1 1.8.9"/></svg></a>
+<a href="#chat" data-chat class="ic" aria-label="Chat with us" title="Chat with us" aria-expanded="false" aria-controls="chatpanel"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1.1-4.6A8 8 0 1 1 21 12z"/><path d="M8.5 11h.01M12 11h.01M15.5 11h.01"/></svg></a>
 <a class="bk" href="https://www.fresha.com/a/the-beauty-studio-durban-148-locksley-drive-qbxiycyz" target="_blank" rel="noopener">Book now</a>
 </nav>
 <script>
