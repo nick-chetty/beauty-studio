@@ -1,0 +1,25 @@
+{
+  "name": "The Beauty Studio",
+  "short_name": "Beauty Studio",
+  "description": "Laser, facials, massages, nails, head spa, waxing, lashes and makeup in Sherwood, Durban. See prices, build your visit and book on Fresha.",
+  "id": "./",
+  "start_url": "./?source=app",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#1C1519",
+  "theme_color": "#1C1519",
+  "lang": "en-ZA",
+  "categories": ["beauty", "health", "lifestyle"],
+  "icons": [
+    {"src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ],
+  "shortcuts": [
+    {"name": "Price list", "short_name": "Prices", "url": "./?source=shortcut#menu", "icons": [{"src": "icons/icon-192.png", "sizes": "192x192"}]},
+    {"name": "Find my treatment", "short_name": "Quiz", "url": "./?source=shortcut#quiz", "icons": [{"src": "icons/icon-192.png", "sizes": "192x192"}]},
+    {"name": "Laser price calculator", "short_name": "Laser", "url": "./?source=shortcut#laser-calc", "icons": [{"src": "icons/icon-192.png", "sizes": "192x192"}]},
+    {"name": "Directions", "short_name": "Find us", "url": "./?source=shortcut#find", "icons": [{"src": "icons/icon-192.png", "sizes": "192x192"}]}
+  ]
+}
