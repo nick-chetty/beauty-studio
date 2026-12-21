@@ -1,5 +1,5 @@
 // The Beauty Studio app: keeps the site working offline and opening fast.
-const VERSION = 'tbs-v5';
+const VERSION = 'tbs-v6';
 const CORE = ['./', './index.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png'];
 
 self.addEventListener('install', (e) => {
