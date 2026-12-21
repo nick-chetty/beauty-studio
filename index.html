@@ -112,6 +112,8 @@ body.tour-full{overflow:hidden}body.tour-full .mbar,body.tour-full .fab,body.tou
 .chatbtn{background:#C2386F;box-shadow:0 12px 28px rgba(194,56,111,.4)}
 .mbar{grid-template-columns:48px 48px 48px 1fr!important;align-items:center}
 .mbar a.ic{width:48px;height:48px;min-height:48px;padding:0;border-radius:50%}
+.mcards{display:none;flex-direction:column;gap:10px}
+@media(max-width:700px){.mcards{display:flex}.mtable{display:none}}
 </style>
 </head>
 <body>
@@ -690,7 +692,11 @@ function renderMenu(){
 document.getElementById('tabs').innerHTML=order.map(function(id){var on=id===S.tab;
 return '<button type="button" role="tab" id="tab-'+id+'" aria-controls="menubody" tabindex="'+(on?0:-1)+'" aria-selected="'+on+'" data-tab="'+id+'" style="min-height:44px;padding:10px 20px;border-radius:999px;border:1.5px solid '+(on?accent:'#D9C3CD')+';background:'+(on?accent:'#FFFFFF')+';color:'+(on?'#FFFFFF':'#2E2328')+';font-weight:600;font-size:14px;cursor:pointer">'+esc(MENU[id].label)+'</button>';}).join('');
 var M=MENU[S.tab],h='';
-if(M.table){h+='<p style="margin:0;font-size:13px;color:#5E5157">Prices by session length. On a phone, swipe the table sideways to see every duration.</p><div tabindex="0" role="region" aria-label="Massage prices by duration" style="overflow-x:auto;border:1px solid #F3DCE6;border-radius:16px"><table style="width:100%;border-collapse:collapse;font-size:15px;min-width:640px"><thead><tr style="background:#FDF3F7;text-align:left"><th style="padding:14px 18px">Massage</th><th style="padding:14px 12px">30 min</th><th style="padding:14px 12px">45 min</th><th style="padding:14px 12px">60 min</th><th style="padding:14px 12px">90 min</th></tr></thead><tbody>'+
+if(M.table){h+='<p style="margin:0;font-size:13px;color:#5E5157">Prices by session length.</p>'+
+'<div class="mcards">'+massageRows.map(function(r){var ps=[['30 min',r.a],['45 min',r.b],['60 min',r.c],['90 min',r.d]].filter(function(x){return /R\s?\d/.test(x[1]);});
+return '<div style="border:1px solid #F3DCE6;border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:10px"><strong style="font-weight:600;font-size:16px">'+esc(r.n)+'</strong><div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px">'+ps.map(function(x){var v=x[1],k='';var m=/^(.*):\s*(R.*)$/.exec(v);if(m){k=m[1];v=m[2];}else{m=/^(R\d+)\s*\((.*)\)$/.exec(v);if(m){v=m[1];k=m[2];}}
+return '<span style="display:flex;flex-direction:column;align-items:center;text-align:center;padding:8px 4px;border-radius:12px;background:#FDF3F7;line-height:1.3"><span style="font-size:12px;color:#5E5157">'+x[0]+'</span><span style="font-weight:700;color:#C2386F">'+esc(v)+'</span>'+(k?'<span style="font-size:11px;color:#5E5157">'+esc(k)+'</span>':'')+'</span>';}).join('')+'</div></div>';}).join('')+'</div>'+
+'<div class="mtable" tabindex="0" role="region" aria-label="Massage prices by duration" style="overflow-x:auto;border:1px solid #F3DCE6;border-radius:16px"><table style="width:100%;border-collapse:collapse;font-size:15px;min-width:640px"><thead><tr style="background:#FDF3F7;text-align:left"><th style="padding:14px 18px">Massage</th><th style="padding:14px 12px">30 min</th><th style="padding:14px 12px">45 min</th><th style="padding:14px 12px">60 min</th><th style="padding:14px 12px">90 min</th></tr></thead><tbody>'+
 massageRows.map(function(r){return '<tr style="border-top:1px solid #F3DCE6"><td style="padding:12px 18px;font-weight:500">'+esc(r.n)+'</td><td style="padding:8px 6px">'+cellAdd(r,'30 min',r.a)+'</td><td style="padding:8px 6px">'+cellAdd(r,'45 min',r.b)+'</td><td style="padding:8px 6px">'+cellAdd(r,'60 min',r.c)+'</td><td style="padding:8px 6px">'+cellAdd(r,'90 min',r.d)+'</td></tr>';}).join('')+'</tbody></table></div>';}
 h+=M.groups.map(function(g){return '<div style="display:flex;flex-direction:column;gap:6px"><h3 style="margin:8px 0 0;font-family:\'Playfair Display\',serif;font-size:26px;font-weight:600">'+esc(g.title)+'</h3>'+
 (g.note?'<p style="margin:0;font-size:14px;color:#7D6435;font-weight:600">'+esc(g.note)+'</p>':'')+
